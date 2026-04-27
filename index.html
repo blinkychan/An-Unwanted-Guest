@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>An Unwanted Guest: Episode 1 - Check-In</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell" aria-label="An Unwanted Guest mystery game">
+      <section class="scene-panel" aria-labelledby="scene-title">
+        <div class="scene-image" id="scene-image" role="img" aria-label=""></div>
+        <div class="scene-copy">
+          <p class="eyebrow">An Unwanted Guest</p>
+          <h1 id="scene-title">Check-In</h1>
+          <p id="scene-text"></p>
+          <div class="scene-focus-object" id="scene-focus-object" hidden></div>
+          <div class="dialogue-log" id="dialogue-log" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <aside class="character-panel" aria-labelledby="characters-title">
+        <div class="panel-header">
+          <p class="eyebrow">Mystery Board</p>
+          <h2 id="characters-title">Persons of Interest</h2>
+        </div>
+        <div class="character-list" id="character-list"></div>
+        <div class="panel-header clue-header">
+          <p class="eyebrow">Evidence</p>
+          <h2>Collected Clues</h2>
+        </div>
+        <div class="clue-list" id="clue-list"></div>
+        <div class="panel-header deduction-header">
+          <p class="eyebrow">Deduction Board</p>
+          <h2>Theories</h2>
+        </div>
+        <div class="deduction-board" id="deduction-board"></div>
+      </aside>
+
+      <section class="choice-panel" aria-label="Player choices">
+        <div class="state-strip">
+          <div>
+            <span class="state-label">Clues</span>
+            <span id="clue-count">0</span>
+          </div>
+          <div>
+            <span class="state-label">Focus</span>
+            <span id="current-focus">The Inn</span>
+          </div>
+          <div>
+            <span class="state-label">Trust</span>
+            <span id="relationship-summary">David 0 / Riley 0</span>
+          </div>
+          <div>
+            <span class="state-label">Role</span>
+            <span id="role-summary">Unchosen</span>
+          </div>
+          <div>
+            <span class="state-label">Questions Remaining</span>
+            <span id="questions-remaining">None</span>
+          </div>
+          <div class="tension-state">
+            <span class="state-label">Tension</span>
+            <span id="tension-summary">0 - Watchful</span>
+            <div class="tension-meter" aria-hidden="true">
+              <div class="tension-meter-fill" id="tension-meter-fill"></div>
+            </div>
+          </div>
+        </div>
+        <div class="choice-list" id="choice-list"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
