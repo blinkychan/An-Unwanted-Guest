@@ -2128,6 +2128,34 @@ gameData.deduction.murders.danaHartMurder.description =
   "Case 01 - The Death of Dana Hart at the bottom of Mitchell's Inn stairs.";
 
 gameData.scenes = {
+  titleScreen: {
+    id: "titleScreen",
+    title: "AN UNWANTED GUEST",
+    focus: "Title Screen",
+    backgroundImage: assetMap.backgrounds.cover,
+    text:
+      "A storm-bound inn. Too many secrets. Too many reasons to stay polite until somebody dies.",
+    keyFocus: "Ambient wind hook: premium winter hush with distant creaks",
+    customView: "titleScreen",
+    ambientSound: "wind",
+    version: "v0.1.0",
+    dialogue: [],
+    choices: [],
+  },
+  titleSettings: {
+    id: "titleSettings",
+    title: "Settings",
+    focus: "Title Screen",
+    backgroundImage: assetMap.backgrounds.cover,
+    text:
+      "A quiet place for the switches that will matter later. For now, the inn only lets you admire the idea of control.",
+    keyFocus: "Settings hooks staged for future options",
+    customView: "titleSettings",
+    ambientSound: "wind",
+    version: "v0.1.0",
+    dialogue: [],
+    choices: [],
+  },
   episodeCaseMenu: {
     id: "episodeCaseMenu",
     title: "Case File Menu",
@@ -4935,19 +4963,409 @@ gameData.scenes = {
   },
   ep6UnlockedPlaceholder: {
     id: "ep6UnlockedPlaceholder",
-    title: "Final Confrontation Phase",
-    focus: "Episode 6",
+    title: "The Unwanted Truth",
+    focus: "Final Build",
     backgroundImage: assetMap.backgrounds.staircase,
     cinematic: true,
-    keyFocus: "The finale has been unlocked",
+    keyFocus: "The storm is finally thinning, and so are the lies",
     text:
-      "Episode 6 is now unlocked from the season flow. The accusations, consequences, and relationship payoffs are ready to converge here.",
+      "Morning light pushes weakly through the windows for the first time in days. The storm is beginning to clear. Inside Mitchell's Inn, tension has nowhere left to go but forward.",
     dialogue: [
-      { speaker: "Case File", text: "The final confrontation phase is unlocked." },
+      { speaker: "David Paley", text: "This is the last clean moment before accusation turns into consequence." },
+      { speaker: "Gwen Shuter", text: "Then let's stop pretending we're still gathering atmosphere." },
+      { speaker: "Case File", text: "Episode 6 begins. Final accusations will determine who breaks, who is believed, and how much of the truth survives the morning." },
+    ],
+    choices: [
+      {
+        label: "Prepare the final case against the inn",
+        nextScene: "ep6AccusationPhase",
+        effects: { currentEpisode: 6, tensionChange: 8 },
+      },
+      { label: "Return to Episode Select", nextScene: "episodeCaseMenu" },
+    ],
+    clueUnlocks: [],
+    suspicionChanges: {},
+    relationshipChanges: {},
+    requiredClues: [],
+    characterStatusChanges: {},
+  },
+  ep6AccusationPhase: {
+    id: "ep6AccusationPhase",
+    title: "Final Accusation",
+    focus: "Deduction Board",
+    backgroundImage: assetMap.backgrounds.library,
+    text:
+      "The deduction board is no longer a thought exercise. For Dana Hart, Ian Beeton, and Henry Sullivan, you need a killer, motive, method, and key clue. The room will remember what you commit to.",
+    dialogue: [
+      { speaker: "Case File", text: "Use the deduction board to confirm all three formal accusations before proceeding." },
+      { speaker: "Candice Blanc", text: "I adore a reveal, but only if the people in it deserve one." },
+      { speaker: "James Mitchell", text: "Get on with it, then. Or stop pretending you came here for the truth." },
+    ],
+    choices: [
+      {
+        label: "Review the board again",
+        nextScene: "ep6AccusationPhase",
+      },
+      {
+        label: "Deliver the final accusations",
+        nextScene: "ep6LaurenConfrontationTrue",
+        when: { allCoreAccusationsConfirmed: true },
+        nextSceneByOutcome: "finaleLauren",
+      },
+      {
+        label: "Return to Episode Select",
+        nextScene: "episodeCaseMenu",
+      },
+    ],
+    clueUnlocks: [],
+    suspicionChanges: {},
+    relationshipChanges: {},
+    requiredClues: [],
+    characterStatusChanges: {},
+  },
+  ep6LaurenConfrontationTrue: {
+    id: "ep6LaurenConfrontationTrue",
+    title: "Lauren Cornered",
+    focus: "The Staircase",
+    backgroundImage: assetMap.backgrounds.staircase,
+    cinematic: true,
+    keyFocus: "Lauren finally stops pretending Dana was only a guest",
+    text:
+      "When you name Lauren Mitchell for Dana and Ian, the effect is instant. The room does not explode. It narrows. Lauren goes still in the precise way dangerous people do before they choose whether to confess or attack.",
+    dialogue: [
+      { speaker: "Lauren Mitchell", text: "Dana was my foster sister. You want the ugly version? Fine. She knew exactly what that history could cost me." },
+      { speaker: "Lauren Mitchell", text: "She came here with leverage in one hand and pity in the other. I hated both." },
+      { speaker: "David Paley", text: "Ian found the connection. Burning his laptop was not panic. It was containment.", when: { roleIs: "david" } },
+      { speaker: "Gwen Shuter", text: "You didn't just fear losing the inn. You feared becoming that girl again, trapped in someone else's story.", when: { roleIs: "gwen" } },
+      { speaker: "Lauren Mitchell", text: "I was never going back. Not for Dana. Not for anyone." },
+    ],
+    choices: [
+      {
+        label: "Hold Lauren there until Riley gets back",
+        nextScene: "ep6RileyReturnWarm",
+        nextSceneByOutcome: "finaleRiley",
+        effects: { memory: "lauren_cornered_ep6", tensionChange: 10 },
+      },
+    ],
+    clueUnlocks: [],
+    suspicionChanges: { laurenMitchell: 20, jamesMitchell: 10 },
+    relationshipChanges: {},
+    requiredClues: [],
+    characterStatusChanges: { laurenMitchell: "Suspect" },
+  },
+  ep6LaurenConfrontationWrong: {
+    id: "ep6LaurenConfrontationWrong",
+    title: "The Wrong Center",
+    focus: "The Staircase",
+    backgroundImage: assetMap.backgrounds.staircase,
+    cinematic: true,
+    keyFocus: "Lauren sees the room looking somewhere else",
+    text:
+      "Your accusation lands badly. People react, yes, but not with the cold recognition truth produces. Lauren looks shaken, then almost relieved, as though you have opened the wrong door while the real danger slips past in silk.",
+    dialogue: [
+      { speaker: "Lauren Mitchell", text: "You want a monster because grief is easier that way." },
+      { speaker: "James Mitchell", text: "This is reckless. You are turning panic into theatre." },
+      { speaker: "David Paley", text: "Something is off. The accusation has movement, but no final weight.", when: { roleIs: "david" } },
+      { speaker: "Gwen Shuter", text: "The room flinches, but not in the right place. Wrong accusations have a different temperature.", when: { roleIs: "gwen" } },
+      { speaker: "Candice Blanc", text: "There it is. The moment a false ending realizes it is only intermission." },
+    ],
+    choices: [
+      {
+        label: "Try to regain control before everything tilts",
+        nextScene: "ep6RileyReturnCold",
+        nextSceneByOutcome: "finaleRiley",
+        effects: { memory: "wrong_center_ep6", tensionChange: 12 },
+      },
+    ],
+    clueUnlocks: [],
+    suspicionChanges: { matthewHutchinson: 8, bradleyMitchell: 8, laurenMitchell: 4 },
+    relationshipChanges: {},
+    requiredClues: [],
+    characterStatusChanges: {},
+  },
+  ep6RileyReturnWarm: {
+    id: "ep6RileyReturnWarm",
+    title: "Riley Returns",
+    focus: "Front Doors",
+    backgroundImage: assetMap.backgrounds.cover,
+    cinematic: true,
+    keyFocus: "Riley staggers in with police lights behind her",
+    text:
+      "The front doors burst open on wind and weak daylight. Riley stumbles in half-frozen, followed by two local officers and the kind of relief that hurts on impact.",
+    dialogue: [
+      { speaker: "Riley Shuter", text: "You all look terrible. I would mock you harder if I had more blood sugar." },
+      { speaker: "Gwen Shuter", text: "Riley.", when: { relationshipAtLeast: { trust_riley: 2 } } },
+      { speaker: "Riley Shuter", text: "I got to the ridge. I got help. And I found enough signal to send what Ian had already pieced together." },
+      { speaker: "Riley Shuter", text: "Lauren and Dana knew each other from foster care. Ian was right. Dana was using it." },
+      { speaker: "Officer Hale", text: "Continue. Carefully." },
+    ],
+    choices: [
+      {
+        label: "Listen as the last lie gives way",
+        nextScene: "ep6BeverlyRevealObserved",
+        nextSceneByOutcome: "finaleBeverly",
+        effects: {
+          memory: "riley_returned_with_help_ep6",
+          characterStatusChanges: { rileyShuter: "Alive" },
+          tensionChange: -6,
+        },
+      },
+    ],
+    clueUnlocks: [],
+    suspicionChanges: { rileyShuter: 0, laurenMitchell: 10 },
+    relationshipChanges: { trust_riley: 1 },
+    requiredClues: [],
+    characterStatusChanges: { rileyShuter: "Alive" },
+  },
+  ep6RileyReturnCold: {
+    id: "ep6RileyReturnCold",
+    title: "Riley Returns",
+    focus: "Front Doors",
+    backgroundImage: assetMap.backgrounds.cover,
+    cinematic: true,
+    keyFocus: "Help arrives with Riley, but not with comfort",
+    text:
+      "The doors fly open anyway. Riley makes it back with police, frostbitten and furious, carrying the kind of external truth that does not care whether the room earned it.",
+    dialogue: [
+      { speaker: "Riley Shuter", text: "I leave for one blizzard and you all decide to accuse each other like amateurs." },
+      { speaker: "Gwen Shuter", text: "Are you hurt?", when: { relationshipAtLeast: { trust_riley: 1 } } },
+      { speaker: "Riley Shuter", text: "Enough to remember it. Not enough to forget why I left." },
+      { speaker: "Riley Shuter", text: "Ian's evidence pointed back to Dana and Lauren. He was right about that much, even if the rest of you have been improvising tragedy." },
+      { speaker: "Officer Hale", text: "Whoever speaks next should make it count." },
+    ],
+    choices: [
+      {
+        label: "Face the final truth anyway",
+        nextScene: "ep6BeverlyRevealMissed",
+        nextSceneByOutcome: "finaleBeverly",
+        effects: {
+          memory: "riley_returned_distant_ep6",
+          characterStatusChanges: { rileyShuter: "Alive" },
+          tensionChange: -2,
+        },
+      },
+    ],
+    clueUnlocks: [],
+    suspicionChanges: { laurenMitchell: 8, rileyShuter: 0 },
+    relationshipChanges: {},
+    requiredClues: [],
+    characterStatusChanges: { rileyShuter: "Alive" },
+  },
+  ep6BeverlyRevealObserved: {
+    id: "ep6BeverlyRevealObserved",
+    title: "The Third Truth",
+    focus: "The Parlor",
+    backgroundImage: assetMap.backgrounds.library,
+    cinematic: true,
+    keyFocus: "Beverly's composure finally cracks in the right direction",
+    text:
+      "With Lauren's history exposed and Riley back, the room should settle. Instead it tilts again. Beverly's face empties out in a way Gwen has been dreading and David has been failing to explain away.",
+    dialogue: [
+      { speaker: "Beverly Sullivan", text: "Henry was not complicated. He was cruel in polished shoes." },
+      { speaker: "Beverly Sullivan", text: "He humiliated me, confessed love for someone else, and still expected a civilized breakfast." },
+      { speaker: "Riley Shuter", text: "My missing Ambien.", when: { hasClues: ["henryAmbienConnection", "rileyAmbien"] } },
+      { speaker: "Beverly Sullivan", text: "Yes. Yours. He never tasted the bitterness because he never imagined I would finally stop forgiving him." },
+      { speaker: "David Paley", text: "So Henry was separate. A second crime hidden inside the first panic." },
+    ],
+    choices: [
+      {
+        label: "Let the cases settle into their real shapes",
+        nextScene: "ep6EndingPerfect",
+        nextSceneByOutcome: "finaleEnding",
+        effects: { memory: "beverly_confessed_ep6", tensionChange: -8 },
+      },
+    ],
+    clueUnlocks: [],
+    suspicionChanges: { beverlySullivan: 22 },
+    relationshipChanges: {},
+    requiredClues: [],
+    characterStatusChanges: { beverlySullivan: "Suspect" },
+  },
+  ep6BeverlyRevealMissed: {
+    id: "ep6BeverlyRevealMissed",
+    title: "The Third Truth",
+    focus: "The Parlor",
+    backgroundImage: assetMap.backgrounds.library,
+    cinematic: true,
+    keyFocus: "Beverly is the truth nobody was watching closely enough",
+    text:
+      "The shock of Lauren's history clears just enough for another shape to emerge beside it. Henry's death does not fit the same hand. It fits humiliation, betrayal, and a woman no one watched because her pain was too elegant to be loud.",
+    dialogue: [
+      { speaker: "Beverly Sullivan", text: "You were all so busy hunting the dramatic sinner you forgot the wife in the corner." },
+      { speaker: "Beverly Sullivan", text: "Henry wanted absolution after confession. He got chemistry instead." },
+      { speaker: "Riley Shuter", text: "You used my Ambien.", when: { hasClues: ["henryAmbienConnection"] } },
+      { speaker: "Beverly Sullivan", text: "I used the negligence of every person in this room." },
+      { speaker: "Officer Hale", text: "That is enough, ma'am." },
+    ],
+    choices: [
+      {
+        label: "Watch the room absorb the final twist",
+        nextScene: "ep6EndingWrong",
+        nextSceneByOutcome: "finaleEnding",
+        effects: { memory: "beverly_revealed_late_ep6", tensionChange: -4 },
+      },
+    ],
+    clueUnlocks: [],
+    suspicionChanges: { beverlySullivan: 24 },
+    relationshipChanges: {},
+    requiredClues: [],
+    characterStatusChanges: { beverlySullivan: "Suspect" },
+  },
+  ep6EndingPerfect: {
+    id: "ep6EndingPerfect",
+    title: "Perfect Solve",
+    focus: "Resolution",
+    backgroundImage: assetMap.backgrounds.cover,
+    cinematic: true,
+    keyFocus: "Lauren for Dana and Ian, Beverly for Henry",
+    text:
+      "You name the inn's violence correctly. Lauren for Dana. Lauren for Ian. Beverly for Henry. The answers are not clean, but they are true, and truth finally has enough witnesses to survive.",
+    dialogue: [
+      { speaker: "Case File", text: "Perfect solve. All three cases are correctly identified." },
+      { speaker: "Candice Blanc", text: "Disgusting. Beautiful. I hate that accuracy can look this good." },
+      { speaker: "Matthew Hutchinson", text: "Dana still died. Somehow being right feels insulting." },
+    ],
+    choices: [
+      {
+        label: "See what survives the truth",
+        nextScene: "ep6TrustEndingStrong",
+        nextSceneByOutcome: "finaleTrust",
+      },
+    ],
+    clueUnlocks: [],
+    suspicionChanges: {},
+    relationshipChanges: {},
+    requiredClues: [],
+    characterStatusChanges: {},
+  },
+  ep6EndingPartial: {
+    id: "ep6EndingPartial",
+    title: "Partial Solve",
+    focus: "Resolution",
+    backgroundImage: assetMap.backgrounds.cover,
+    cinematic: true,
+    keyFocus: "Lauren is caught, but Henry remains your blind spot",
+    text:
+      "You catch Lauren. Dana and Ian finally stop hiding behind inn gossip and coincidence. Henry, though, remains a wound you did not read in time, and that failure changes the moral balance of the morning.",
+    dialogue: [
+      { speaker: "Case File", text: "Partial solve. Lauren is correctly identified, but Henry's death was misread." },
+      { speaker: "Riley Shuter", text: "Two out of three in a locked inn is still bleakly impressive." },
+      { speaker: "Beverly Sullivan", text: "Imagine being seen almost clearly. I would not recommend it." },
+    ],
+    choices: [
+      {
+        label: "Face what the truth still costs",
+        nextScene: "ep6TrustEndingStrong",
+        nextSceneByOutcome: "finaleTrust",
+      },
+    ],
+    clueUnlocks: [],
+    suspicionChanges: {},
+    relationshipChanges: {},
+    requiredClues: [],
+    characterStatusChanges: {},
+  },
+  ep6EndingWrong: {
+    id: "ep6EndingWrong",
+    title: "Wrong Accusation",
+    focus: "Resolution",
+    backgroundImage: assetMap.backgrounds.cover,
+    cinematic: true,
+    keyFocus: "Truth survives, but not because you carried it cleanly",
+    text:
+      "The truth comes out anyway, but not in the order you hoped and not because the room trusted your reading. Justice arrives messy, late, and with enough collateral feeling to haunt everyone who made it to daylight.",
+    dialogue: [
+      { speaker: "Case File", text: "Wrong accusation. The room reaches the truth through fallout instead of conviction." },
+      { speaker: "James Mitchell", text: "I suspect none of us will ever romanticize closure again." },
+      { speaker: "Candice Blanc", text: "Good. Closure is for bad books." },
+    ],
+    choices: [
+      {
+        label: "See what remains between you",
+        nextScene: "ep6TrustEndingGuarded",
+        nextSceneByOutcome: "finaleTrust",
+      },
+    ],
+    clueUnlocks: [],
+    suspicionChanges: {},
+    relationshipChanges: {},
+    requiredClues: [],
+    characterStatusChanges: {},
+  },
+  ep6TrustEndingStrong: {
+    id: "ep6TrustEndingStrong",
+    title: "After the Accusations",
+    focus: "Partnership",
+    backgroundImage: assetMap.backgrounds.inn_exterior,
+    text:
+      "The storm has thinned to a pale drift. Outside, the road looks possible again. Inside, the person beside you matters almost as much as the cases you just survived.",
+    dialogue: [
+      { speaker: "David Paley", text: "You were impossible, occasionally reckless, and very good company at the end of the world.", when: { roleIs: "gwen" } },
+      { speaker: "Gwen Shuter", text: "You say romance like it needs cross-examination.", when: { roleIs: "gwen" } },
+      { speaker: "Gwen Shuter", text: "You trusted me when it stopped being convenient. I noticed.", when: { roleIs: "david" } },
+      { speaker: "David Paley", text: "That sounds dangerously close to tenderness.", when: { roleIs: "david" } },
+      { speaker: "Riley Shuter", text: "If either of you starts kissing in trauma lighting, I reserve the right to object." },
+    ],
+    choices: [
+      {
+        label: "Step into whatever comes next",
+        nextScene: "ep6FinalScene",
+      },
+    ],
+    clueUnlocks: [],
+    suspicionChanges: {},
+    relationshipChanges: {},
+    requiredClues: [],
+    characterStatusChanges: {},
+  },
+  ep6TrustEndingGuarded: {
+    id: "ep6TrustEndingGuarded",
+    title: "After the Accusations",
+    focus: "Partnership",
+    backgroundImage: assetMap.backgrounds.inn_exterior,
+    text:
+      "Morning arrives anyway. The road back to the world is reopening, but whatever stands between you and your partner is less certain. Truth was not enough to make everything graceful.",
+    dialogue: [
+      { speaker: "David Paley", text: "I do not know whether to thank you or keep my distance.", when: { roleIs: "gwen" } },
+      { speaker: "Gwen Shuter", text: "Maybe do neither until we are somewhere with central heating.", when: { roleIs: "gwen" } },
+      { speaker: "Gwen Shuter", text: "You were brilliant and exhausting, which feels dangerously memorable.", when: { roleIs: "david" } },
+      { speaker: "David Paley", text: "That is the nicest indictment I have ever received.", when: { roleIs: "david" } },
+      { speaker: "Riley Shuter", text: "Congratulations. You both survived, emotionally pending." },
+    ],
+    choices: [
+      {
+        label: "Leave the inn with the truth you earned",
+        nextScene: "ep6FinalScene",
+      },
+    ],
+    clueUnlocks: [],
+    suspicionChanges: {},
+    relationshipChanges: {},
+    requiredClues: [],
+    characterStatusChanges: {},
+  },
+  ep6FinalScene: {
+    id: "ep6FinalScene",
+    title: "What Comes Next",
+    focus: "The Road Back",
+    backgroundImage: assetMap.backgrounds.inn_exterior,
+    cinematic: true,
+    keyFocus: "The storm is over, but not the work",
+    text:
+      "Police move through the inn. Statements begin. Bodies finally become cases instead of specters. For the first time since check-in, the mountain looks like it might let people leave.",
+    dialogue: [
+      { speaker: "Gwen Shuter", text: "We solved enough to keep the dead from being lied about. That has to count for something." },
+      { speaker: "David Paley", text: "It does. It just never counts as peace." },
+      { speaker: "Riley Shuter", text: "Good. Peace is terrible copy." },
+      { speaker: "David Paley", text: "There is one more case waiting for me when this ends. My wife. Or rather, the story people built around her death.", when: { relationshipAtLeast: { trust_david: 1 }, roleIs: "gwen" } },
+      { speaker: "Gwen Shuter", text: "Then maybe next time we start with coffee instead of a body.", when: { relationshipAtLeast: { trust_david: 1 }, roleIs: "gwen" } },
+      { speaker: "Gwen Shuter", text: "You still have a case waiting, don't you? The one behind your eyes.", when: { relationshipAtLeast: { trust_gwen: 1 }, roleIs: "david" } },
+      { speaker: "David Paley", text: "Yes. And I am beginning to suspect I would rather not face it alone.", when: { relationshipAtLeast: { trust_gwen: 1 }, roleIs: "david" } },
+      { speaker: "Case File", text: "Season complete. The unwanted guest was never only one person." },
     ],
     choices: [
       { label: "Return to Episode Select", nextScene: "episodeCaseMenu" },
-      { label: "Replay Episode 5", nextScene: "ep5AfterHenry", effects: { currentEpisode: 5 } },
+      { label: "Replay Episode 6", nextScene: "ep6UnlockedPlaceholder", effects: { currentEpisode: 6 } },
     ],
     clueUnlocks: [],
     suspicionChanges: {},
@@ -5376,8 +5794,15 @@ const characterStatuses = Object.fromEntries(
 );
 
 const initialState = {
-  currentScene: "episodeCaseMenu",
+  currentScene: "titleScreen",
   currentEpisode: 1,
+  resumeScene: "roleSelection",
+  settings: {
+    textSpeed: "standard",
+    soundOn: true,
+    hintsOn: false,
+    confirmMajorChoices: true,
+  },
   playerRole: "",
   dialogueIndex: 0,
   visitedScenes: [],
@@ -5439,8 +5864,17 @@ const initialState = {
 let gameState = structuredClone(initialState);
 
 const elements = {
+  gameShell: document.querySelector(".game-shell"),
   sceneImage: document.querySelector("#scene-image"),
   scenePanel: document.querySelector(".scene-panel"),
+  characterPanel: document.querySelector(".character-panel"),
+  choicePanel: document.querySelector(".choice-panel"),
+  transitionOverlay: document.querySelector("#transition-overlay"),
+  transitionLabel: document.querySelector("#transition-label"),
+  confirmOverlay: document.querySelector("#confirm-overlay"),
+  confirmMessage: document.querySelector("#confirm-message"),
+  confirmAccept: document.querySelector("#confirm-accept"),
+  confirmCancel: document.querySelector("#confirm-cancel"),
   sceneTitle: document.querySelector("#scene-title"),
   sceneText: document.querySelector("#scene-text"),
   sceneFocusObject: document.querySelector("#scene-focus-object"),
@@ -5458,10 +5892,25 @@ const elements = {
   tensionMeterFill: document.querySelector("#tension-meter-fill"),
 };
 
+let pendingConfirmation = null;
+
+elements.confirmCancel.addEventListener("click", closeConfirmation);
+elements.confirmAccept.addEventListener("click", () => {
+  const callback = pendingConfirmation;
+  closeConfirmation();
+  callback?.();
+});
+
 function renderScene() {
   const scene = gameData.scenes[gameState.currentScene];
   applySceneEntryEffects(scene);
+  applySettingsPresentation();
 
+  const isTitleView =
+    scene.customView === "titleScreen" || scene.customView === "titleSettings";
+  elements.gameShell.classList.toggle("title-screen-shell", isTitleView);
+  elements.characterPanel.hidden = isTitleView;
+  elements.choicePanel.hidden = isTitleView;
   elements.sceneTitle.textContent = scene.title;
   elements.sceneText.textContent = scene.text;
   elements.scenePanel.classList.toggle("cinematic", Boolean(scene.cinematic));
@@ -5472,13 +5921,38 @@ function renderScene() {
   elements.clueCount.textContent = gameState.collectedClues.length;
   elements.currentFocus.textContent = scene.focus;
   elements.relationshipSummary.textContent = `David ${gameState.relationships.trust_david} / Riley ${gameState.relationships.trust_riley}`;
+  if (gameState.settings.hintsOn) {
+    elements.relationshipSummary.parentElement.classList.add("has-tooltip");
+    elements.relationshipSummary.parentElement.tabIndex = 0;
+    elements.relationshipSummary.parentElement.dataset.tooltip = getTrustTooltip();
+  } else {
+    elements.relationshipSummary.parentElement.classList.remove("has-tooltip");
+    elements.relationshipSummary.parentElement.removeAttribute("data-tooltip");
+    elements.relationshipSummary.parentElement.removeAttribute("tabindex");
+  }
   elements.roleSummary.textContent = getRoleLabel();
   elements.questionsRemaining.textContent = getQuestionsRemainingLabel();
   elements.tensionSummary.textContent = getTensionSummaryLabel();
   elements.tensionMeterFill.style.setProperty("--tension-progress", `${gameState.tensionLevel}%`);
   applyTensionPresentation();
+  applyAmbientSoundHook(scene);
+
+  if (!isTitleView && scene.id !== "episodeCaseMenu") {
+    gameState.resumeScene = scene.id;
+  }
 
   const dialogue = getAvailableDialogue(scene);
+
+  if (scene.customView === "titleScreen") {
+    renderTitleScreen(scene);
+    return;
+  }
+
+  if (scene.customView === "titleSettings") {
+    renderTitleSettings(scene);
+    return;
+  }
+
   renderCharacters();
   renderClues();
   renderDeductionBoard();
@@ -5491,6 +5965,237 @@ function renderScene() {
 
   renderDialogue(dialogue);
   renderChoices(scene.choices, dialogue);
+}
+
+function renderTitleScreen(scene) {
+  elements.dialogueLog.innerHTML = "";
+
+  const wrapper = document.createElement("div");
+  wrapper.className = "title-screen-view";
+
+  const titleBlock = document.createElement("div");
+  titleBlock.className = "title-screen-block";
+
+  const title = document.createElement("h2");
+  title.className = "title-screen-wordmark";
+  title.textContent = scene.title;
+
+  const blurb = document.createElement("p");
+  blurb.className = "title-screen-blurb";
+  blurb.textContent = scene.text;
+
+  const version = document.createElement("p");
+  version.className = "title-screen-version";
+  version.textContent = scene.version ?? "v0.1.0";
+
+  titleBlock.append(title, blurb, version);
+
+  const menu = document.createElement("div");
+  menu.className = "title-menu";
+
+  menu.append(
+    createTitleButton("New Game", () => {
+      const preservedSettings = structuredClone(gameState.settings);
+      gameState = structuredClone(initialState);
+      gameState.settings = preservedSettings;
+      gameState.currentScene = "roleSelection";
+      renderScene();
+    }),
+    createTitleButton(
+      "Continue",
+      () => {
+        gameState.currentScene = getContinueScene();
+        renderScene();
+      },
+      { disabled: !hasProgress(), title: "No progress yet" },
+    ),
+    createTitleButton("Load Game", () => {}, {
+      disabled: true,
+      title: "Save and load will plug into this menu later",
+    }),
+    createTitleButton(
+      "Case Files",
+      () => {
+        gameState.currentScene = "episodeCaseMenu";
+        renderScene();
+      },
+      { disabled: !hasProgress(), title: "Locked until you begin the story" },
+    ),
+    createTitleButton("Settings", () => {
+      gameState.currentScene = "titleSettings";
+      renderScene();
+    }),
+  );
+
+  wrapper.append(titleBlock, menu);
+  elements.dialogueLog.append(wrapper);
+}
+
+function renderTitleSettings(scene) {
+  elements.dialogueLog.innerHTML = "";
+
+  const wrapper = document.createElement("div");
+  wrapper.className = "title-screen-view settings-view";
+
+  const block = document.createElement("div");
+  block.className = "title-screen-block";
+
+  const heading = document.createElement("h2");
+  heading.className = "title-screen-wordmark settings";
+  heading.textContent = scene.title;
+
+  const blurb = document.createElement("p");
+  blurb.className = "title-screen-blurb";
+  blurb.textContent =
+    "A few quiet controls for how the inn speaks to you, how loudly it breathes, and how much hand-holding you want while people lie beautifully.";
+
+  const settingsList = document.createElement("div");
+  settingsList.className = "title-settings-list";
+
+  settingsList.append(
+    createSettingsRow(
+      "Text Speed",
+      "Controls how quickly dialogue lines and scene transitions settle into place.",
+      [
+        createSettingsChip("Slow", gameState.settings.textSpeed === "slow", () => updateSetting("textSpeed", "slow")),
+        createSettingsChip("Standard", gameState.settings.textSpeed === "standard", () => updateSetting("textSpeed", "standard")),
+        createSettingsChip("Fast", gameState.settings.textSpeed === "fast", () => updateSetting("textSpeed", "fast")),
+      ],
+    ),
+    createSettingsRow(
+      "Sound",
+      "Toggles the ambient wind and future sound hooks on the title screen and in scenes.",
+      [
+        createSettingsChip(gameState.settings.soundOn ? "On" : "Off", gameState.settings.soundOn, () =>
+          updateSetting("soundOn", !gameState.settings.soundOn),
+        ),
+      ],
+    ),
+    createSettingsRow(
+      "Hints",
+      "Shows requirement notes and small guidance on choices, trust, suspicion, and clue cards.",
+      [
+        createSettingsChip(gameState.settings.hintsOn ? "On" : "Off", gameState.settings.hintsOn, () =>
+          updateSetting("hintsOn", !gameState.settings.hintsOn),
+        ),
+      ],
+    ),
+    createSettingsRow(
+      "Major Choice Confirm",
+      "Adds a confirmation step before accusations, confrontations, and other hard turns.",
+      [
+        createSettingsChip(
+          gameState.settings.confirmMajorChoices ? "On" : "Off",
+          gameState.settings.confirmMajorChoices,
+          () => updateSetting("confirmMajorChoices", !gameState.settings.confirmMajorChoices),
+        ),
+      ],
+    ),
+    createSettingsRow(
+      "Reset Progress",
+      "Clears story progress, clues, theories, and relationship state while keeping you at the title screen.",
+      [
+        createSettingsChip("Reset", false, () => requestResetProgress(), "danger"),
+      ],
+    ),
+  );
+
+  const version = document.createElement("p");
+  version.className = "title-screen-version";
+  version.textContent = scene.version ?? "v0.1.0";
+
+  const actions = document.createElement("div");
+  actions.className = "title-menu";
+  actions.append(
+    createTitleButton("Back", () => {
+      gameState.currentScene = "titleScreen";
+      renderScene();
+    }),
+    createTitleButton(
+      "Open Case Files",
+      () => {
+        gameState.currentScene = "episodeCaseMenu";
+        renderScene();
+      },
+      { disabled: !hasProgress(), title: "Locked until you begin the story" },
+    ),
+  );
+
+  block.append(heading, blurb, settingsList, version);
+  wrapper.append(block, actions);
+  elements.dialogueLog.append(wrapper);
+}
+
+function createTitleButton(label, onClick, options = {}) {
+  const button = document.createElement("button");
+  button.className = "episode-launch title-menu-button";
+  button.type = "button";
+  button.textContent = label;
+  button.disabled = Boolean(options.disabled);
+
+  if (options.title) {
+    button.title = options.title;
+  }
+
+  button.addEventListener("click", onClick);
+  return button;
+}
+
+function updateSetting(key, value) {
+  gameState.settings = {
+    ...gameState.settings,
+    [key]: value,
+  };
+  applySettingsPresentation();
+}
+
+function requestResetProgress() {
+  openConfirmation(
+    "Reset story progress, clues, theories, relationships, and case state? Your settings will stay as they are.",
+    () => {
+      const preservedSettings = structuredClone(gameState.settings);
+      gameState = structuredClone(initialState);
+      gameState.settings = preservedSettings;
+      gameState.currentScene = "titleScreen";
+      gameState.resumeScene = "roleSelection";
+      renderScene();
+    },
+  );
+}
+
+function createSettingsRow(titleText, description, controls) {
+  const row = document.createElement("div");
+  row.className = "title-settings-row";
+
+  const copy = document.createElement("div");
+  copy.className = "title-settings-copy";
+
+  const title = document.createElement("strong");
+  title.textContent = titleText;
+
+  const text = document.createElement("span");
+  text.textContent = description;
+
+  copy.append(title, text);
+
+  const controlWrap = document.createElement("div");
+  controlWrap.className = "title-settings-controls";
+  controls.forEach((control) => controlWrap.append(control));
+
+  row.append(copy, controlWrap);
+  return row;
+}
+
+function createSettingsChip(label, isActive, onClick, extraClass = "") {
+  const chip = document.createElement("button");
+  chip.className = `settings-chip ${isActive ? "active" : ""} ${extraClass}`.trim();
+  chip.type = "button";
+  chip.textContent = label;
+  chip.addEventListener("click", () => {
+    onClick();
+    renderScene();
+  });
+  return chip;
 }
 
 function renderDialogue(dialogue) {
@@ -5588,14 +6293,15 @@ function createEpisodeCard(episodeId, episode) {
     if (!episode.unlocked || !episode.startScene) {
       return;
     }
-
-    gameState.currentEpisode = episode.number;
-    if (episode.number === 2) {
-      endQuestioningRound();
-    }
-    gameState.currentScene = episode.startScene;
-    gameState.dialogueIndex = 0;
-    renderScene();
+    transitionToScene(episode.startScene, {
+      nextEpisode: episode.number,
+      loadingLabel: `Episode ${episode.number} - ${episode.title}`,
+      beforeNavigate: () => {
+        if (episode.number === 2) {
+          endQuestioningRound();
+        }
+      },
+    });
   });
 
   card.append(title, description, meta, progress, button);
@@ -5642,12 +6348,24 @@ function createCaseFileCard(caseId, caseData) {
       : "Submit Theory";
   button.disabled = isAccusableCase(caseId) && !isTheoryComplete(theory);
   button.addEventListener("click", () => {
-    if (isAccusableCase(caseId)) {
-      confirmAccusation(caseId);
-    } else {
-      submitTheory(caseId);
+    const action = () => {
+      if (isAccusableCase(caseId)) {
+        confirmAccusation(caseId);
+      } else {
+        submitTheory(caseId);
+      }
+      renderScene();
+    };
+
+    if (gameState.settings.confirmMajorChoices && isAccusableCase(caseId)) {
+      openConfirmation(
+        `Confirm your formal accusation for ${caseData.name}? You can revise it later, but the room will react now.`,
+        action,
+      );
+      return;
     }
-    renderScene();
+
+    action();
   });
 
   card.append(portrait, title, facts, clues, theoryText, button);
@@ -5707,6 +6425,11 @@ function renderCharacters() {
     suspicionFill.className = "suspicion-fill";
 
     suspicionTrack.append(suspicionFill);
+    if (gameState.settings.hintsOn) {
+      suspicion.classList.add("has-tooltip");
+      suspicion.tabIndex = 0;
+      suspicion.dataset.tooltip = getSuspicionTooltip(character.name, suspicionScore);
+    }
     suspicion.append(suspicionLabel, suspicionValue, suspicionTrack);
 
     const impression = document.createElement("p");
@@ -5748,6 +6471,11 @@ function renderClues() {
     const card = document.createElement("article");
     card.className = `clue-card ${getClueCardClass(clue)}`;
     card.style.setProperty("--clue-label", `"${getClueLabel(clue)}"`);
+    if (gameState.settings.hintsOn) {
+      card.classList.add("has-tooltip");
+      card.tabIndex = 0;
+      card.dataset.tooltip = getClueTooltip(clue);
+    }
 
     const image = document.createElement("div");
     image.className = "clue-image";
@@ -5900,12 +6628,24 @@ function createSubmitTheoryButton(murderId) {
     : "Submit Theory";
   button.disabled = isAccusableCase(murderId) && !isTheoryComplete(theory);
   button.addEventListener("click", () => {
-    if (isAccusableCase(murderId)) {
-      confirmAccusation(murderId);
-    } else {
-      submitTheory(murderId);
+    const action = () => {
+      if (isAccusableCase(murderId)) {
+        confirmAccusation(murderId);
+      } else {
+        submitTheory(murderId);
+      }
+      renderDeductionBoard();
+    };
+
+    if (gameState.settings.confirmMajorChoices && isAccusableCase(murderId)) {
+      openConfirmation(
+        `Confirm this accusation for ${gameData.deduction.murders[murderId]?.name ?? "this case"}?`,
+        action,
+      );
+      return;
     }
-    renderDeductionBoard();
+
+    action();
   });
 
   return button;
@@ -6032,6 +6772,13 @@ function renderChoices(choices, dialogue) {
       button.title = disabledReason;
       button.classList.add("disabled-choice");
     }
+    if (gameState.settings.hintsOn) {
+      const hint = getChoiceHint(choice, disabledReason);
+      if (hint) {
+        button.classList.add("has-tooltip");
+        button.dataset.tooltip = hint;
+      }
+    }
     button.addEventListener("click", () => handleChoice(choice));
     elements.choiceList.append(button);
   });
@@ -6061,15 +6808,33 @@ function toggleCharacterInspection(card) {
 }
 
 function handleChoice(choice) {
-  applyEffects(choice.effects);
-  applyEffects(choice);
-  gameState.currentScene = getNextSceneAfterChoice(choice);
-  gameState.dialogueIndex = 0;
-  renderScene();
+  const proceed = () => {
+    const previousEpisode = gameState.currentEpisode;
+    const nextEpisode = choice.effects?.currentEpisode ?? previousEpisode;
+    applyEffects(choice.effects);
+    applyEffects(choice);
+    const nextScene = getNextSceneAfterChoice(choice);
+    transitionToScene(nextScene, {
+      previousEpisode,
+      nextEpisode,
+      loadingLabel: getLoadingLabel(choice, nextScene),
+    });
+  };
+
+  if (gameState.settings.confirmMajorChoices && isMajorChoice(choice)) {
+    openConfirmation(getConfirmationMessage(choice), proceed);
+    return;
+  }
+
+  proceed();
 }
 
 function getNextSceneAfterChoice(choice) {
   const remainingQuestions = getQuestionsRemaining();
+
+  if (choice.nextSceneByOutcome) {
+    return getOutcomeScene(choice.nextSceneByOutcome, choice.nextScene);
+  }
 
   if (
     choice.nextScene === getQuestioningHubScene() &&
@@ -6083,6 +6848,70 @@ function getNextSceneAfterChoice(choice) {
   }
 
   return choice.nextScene;
+}
+
+function transitionToScene(nextScene, options = {}) {
+  const duration = getSceneTransitionDuration();
+  const previousEpisode = options.previousEpisode ?? gameState.currentEpisode;
+  const nextEpisode = options.nextEpisode ?? gameState.currentEpisode;
+  const episodeChanged = nextEpisode !== previousEpisode;
+
+  if (episodeChanged) {
+    showLoadingOverlay(options.loadingLabel ?? "Loading next episode...");
+  }
+
+  elements.gameShell.classList.add("is-transitioning");
+
+  window.setTimeout(() => {
+    options.beforeNavigate?.();
+    gameState.currentScene = nextScene;
+    gameState.currentEpisode = nextEpisode;
+    gameState.dialogueIndex = 0;
+    renderScene();
+    elements.gameShell.classList.remove("is-transitioning");
+
+    if (episodeChanged) {
+      window.setTimeout(hideLoadingOverlay, Math.max(180, duration));
+    }
+  }, Math.max(90, duration));
+}
+
+function showLoadingOverlay(label) {
+  elements.transitionLabel.textContent = label;
+  elements.transitionOverlay.hidden = false;
+}
+
+function hideLoadingOverlay() {
+  elements.transitionOverlay.hidden = true;
+}
+
+function openConfirmation(message, onAccept) {
+  pendingConfirmation = onAccept;
+  elements.confirmMessage.textContent = message;
+  elements.confirmOverlay.hidden = false;
+  elements.confirmAccept.focus();
+}
+
+function closeConfirmation() {
+  pendingConfirmation = null;
+  elements.confirmOverlay.hidden = true;
+}
+
+function getOutcomeScene(outcomeKey, fallbackScene = "") {
+  switch (outcomeKey) {
+    case "finaleLauren":
+      return getFinaleLaurenSceneId();
+    case "finaleRiley":
+      return getFinaleRileySceneId();
+    case "finaleBeverly":
+      return getFinaleBeverlySceneId();
+    case "finaleEnding":
+      return getFinaleEndingSceneId();
+    case "finaleTrust":
+      return getFinaleTrustSceneId();
+    default:
+      return fallbackScene;
+  }
 }
 
 function isAccusableCase(caseId) {
@@ -6434,7 +7263,9 @@ function endQuestioningRound() {
 
 function applyEffects(effects = {}) {
   if (effects.reset) {
+    const preservedSettings = structuredClone(gameState.settings);
     gameState = structuredClone(initialState);
+    gameState.settings = preservedSettings;
     return;
   }
 
@@ -6708,6 +7539,68 @@ function getMostSuspiciousCharacter() {
     score,
     character: gameData.characters[characterId],
   };
+}
+
+function getFinaleEvaluation() {
+  const validation = validateSeasonMystery();
+  const caseResultsById = Object.fromEntries(
+    validation.caseResults.map((result) => [result.caseId, result]),
+  );
+  const laurenCaught =
+    caseResultsById.case01DanaHart?.killerCorrect &&
+    caseResultsById.case02IanBeeton?.killerCorrect;
+
+  return {
+    validation,
+    caseResultsById,
+    endingId:
+      validation.ending?.title === "Perfect Solve"
+        ? "perfectSolve"
+        : validation.ending?.title === "Partial Solve"
+          ? "partialSolve"
+          : "wrongAccusation",
+    laurenCaught,
+    henrySolved: isCoreCaseSolved(caseResultsById.case03HenrySullivan),
+    payoff: validation.memoryPayoff,
+  };
+}
+
+function getFinaleLaurenSceneId() {
+  return getFinaleEvaluation().laurenCaught
+    ? "ep6LaurenConfrontationTrue"
+    : "ep6LaurenConfrontationWrong";
+}
+
+function getFinaleRileySceneId() {
+  return getFinaleEvaluation().payoff.rileyOutcome === "reunion"
+    ? "ep6RileyReturnWarm"
+    : "ep6RileyReturnCold";
+}
+
+function getFinaleBeverlySceneId() {
+  return getFinaleEvaluation().payoff.beverlyRevealMissed
+    ? "ep6BeverlyRevealMissed"
+    : "ep6BeverlyRevealObserved";
+}
+
+function getFinaleEndingSceneId() {
+  const { endingId } = getFinaleEvaluation();
+
+  if (endingId === "perfectSolve") {
+    return "ep6EndingPerfect";
+  }
+
+  if (endingId === "partialSolve") {
+    return "ep6EndingPartial";
+  }
+
+  return "ep6EndingWrong";
+}
+
+function getFinaleTrustSceneId() {
+  return getFinaleEvaluation().payoff.partnerOutcome === "strong"
+    ? "ep6TrustEndingStrong"
+    : "ep6TrustEndingGuarded";
 }
 
 function validateSeasonMystery() {
@@ -7210,6 +8103,15 @@ function isAvailable(item) {
     return false;
   }
 
+  if (
+    conditions.allCoreAccusationsConfirmed &&
+    !gameData.finalAccusationSystem.coreCases.every(
+      (caseId) => gameState.theories[caseId]?.accusationConfirmed,
+    )
+  ) {
+    return false;
+  }
+
   return true;
 }
 
@@ -7230,6 +8132,24 @@ function applyTensionPresentation() {
   document.body.dataset.tensionBand = band;
   document.body.dataset.soundIntensity = band;
   elements.scenePanel.dataset.tensionBand = band;
+}
+
+function applyAmbientSoundHook(scene) {
+  document.body.dataset.ambientSound =
+    gameState.settings.soundOn ? scene?.ambientSound ?? "" : "muted";
+}
+
+function applySettingsPresentation() {
+  document.body.dataset.hints = gameState.settings.hintsOn ? "on" : "off";
+  document.body.dataset.sound = gameState.settings.soundOn ? "on" : "off";
+  document.documentElement.style.setProperty(
+    "--scene-transition-ms",
+    `${getSceneTransitionDuration()}ms`,
+  );
+  document.documentElement.style.setProperty(
+    "--text-reveal-ms",
+    `${getTextRevealDuration()}ms`,
+  );
 }
 
 function getTensionBand(level = gameState.tensionLevel) {
@@ -7257,6 +8177,28 @@ function getTensionBand(level = gameState.tensionLevel) {
 function getTensionSummaryLabel() {
   const band = getTensionBand();
   return `${gameState.tensionLevel} - ${gameData.tensionSystem.labels[band]}`;
+}
+
+function getSceneTransitionDuration() {
+  switch (gameState.settings.textSpeed) {
+    case "slow":
+      return 380;
+    case "fast":
+      return 140;
+    default:
+      return 240;
+  }
+}
+
+function getTextRevealDuration() {
+  switch (gameState.settings.textSpeed) {
+    case "slow":
+      return 320;
+    case "fast":
+      return 120;
+    default:
+      return 220;
+  }
 }
 
 function getTensionDialogueNote(scene) {
@@ -7300,6 +8242,128 @@ function getQuestionsRemainingLabel() {
   }
 
   return `${getQuestionsRemaining()} / ${gameState.questioningRound.maxQuestions}`;
+}
+
+function hasProgress() {
+  return (
+    gameState.visitedScenes.length > 0 ||
+    gameState.collectedClues.length > 0 ||
+    gameState.triggeredDeathEvents.length > 0 ||
+    gameState.currentEpisode > 1
+  );
+}
+
+function getContinueScene() {
+  if (
+    gameState.currentScene &&
+    !["titleScreen", "titleSettings"].includes(gameState.currentScene)
+  ) {
+    return gameState.currentScene;
+  }
+
+  return gameState.resumeScene || "roleSelection";
+}
+
+function isMajorChoice(choice) {
+  return Boolean(
+    choice.nextSceneByOutcome ||
+      choice.effects?.unlockEpisodes?.length ||
+      choice.effects?.deathEvent ||
+      choice.deathEvent ||
+      choice.effects?.caseStatusChanges ||
+      choice.effects?.currentEpisode ||
+      choice.tensionChange >= 10 ||
+      choice.effects?.tensionChange >= 10 ||
+      /confront|deliver|final|accus/i.test(choice.label),
+  );
+}
+
+function getConfirmationMessage(choice) {
+  if (/deliver the final accusations/i.test(choice.label)) {
+    return "Deliver your final accusations now? The room will react immediately.";
+  }
+
+  if (/confront/i.test(choice.label)) {
+    return "Confronting someone now may sharply change trust, tension, and the next scene. Continue?";
+  }
+
+  if (/open case/i.test(choice.label) || choice.nextSceneByOutcome) {
+    return "This choice pushes the story into a major turn. Continue?";
+  }
+
+  return "This is a major choice and may strongly affect suspicion, trust, or ending outcomes. Continue?";
+}
+
+function getLoadingLabel(choice, nextScene) {
+  const targetScene = gameData.scenes[nextScene];
+  if (choice.effects?.currentEpisode) {
+    return `Episode ${choice.effects.currentEpisode} - ${targetScene?.title ?? "Loading"}`;
+  }
+
+  return targetScene?.title ?? "Loading...";
+}
+
+function getChoiceHint(choice, disabledReason = "") {
+  if (disabledReason) {
+    return disabledReason;
+  }
+
+  const notes = [];
+
+  if (choice.requiredClues?.length) {
+    notes.push(`Needs clues: ${choice.requiredClues.map(getClueName).join(", ")}`);
+  }
+
+  if (choice.requiredPlayerRole) {
+    notes.push(`Role-specific: ${choice.requiredPlayerRole === "gwen" ? "Gwen" : "David"}`);
+  }
+
+  if (choice.when?.relationshipAtLeast) {
+    notes.push("Requires stronger trust to appear.");
+  }
+
+  if (choice.when?.trustAtLeast) {
+    notes.push("Needs enough character trust.");
+  }
+
+  if (choice.when?.tensionAtLeast) {
+    notes.push(`Only appears at higher tension.`);
+  }
+
+  if (choice.when?.tensionBelow) {
+    notes.push(`Disappears if tension rises too far.`);
+  }
+
+  if (isMajorChoice(choice)) {
+    notes.push("Major choice.");
+  }
+
+  return notes.join(" ");
+}
+
+function getClueName(clueId) {
+  return gameData.clues[clueId]?.name ?? clueId;
+}
+
+function getClueTooltip(clue) {
+  const names = getAssociatedCharacterNames(clue);
+  return `${clue.description}${names.length ? ` Linked to: ${names.join(", ")}.` : ""}`;
+}
+
+function getSuspicionTooltip(characterName, suspicionScore) {
+  const band =
+    suspicionScore >= 75
+      ? "Critical suspicion"
+      : suspicionScore >= 50
+        ? "High suspicion"
+        : suspicionScore >= 25
+          ? "Raised suspicion"
+          : "Low suspicion";
+  return `${characterName}: ${band}. Score ${suspicionScore} out of 100.`;
+}
+
+function getTrustTooltip() {
+  return "Tracks how much David or Riley currently trust your judgment. Higher trust tends to open warmer scenes, steadier alliances, and stronger endings.";
 }
 
 function getQuestioningHubScene() {

@@ -71,6 +71,25 @@
       </section>
     </main>
 
+    <div class="transition-overlay" id="transition-overlay" hidden>
+      <div class="transition-card">
+        <p class="transition-eyebrow">Mitchell's Inn</p>
+        <p class="transition-label" id="transition-label">Loading...</p>
+      </div>
+    </div>
+
+    <div class="confirm-overlay" id="confirm-overlay" hidden>
+      <div class="confirm-card" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+        <p class="transition-eyebrow">Choice Confirmation</p>
+        <h2 id="confirm-title">Are you sure?</h2>
+        <p class="confirm-message" id="confirm-message"></p>
+        <div class="confirm-actions">
+          <button class="episode-launch confirm-cancel" id="confirm-cancel" type="button">Cancel</button>
+          <button class="episode-launch confirm-accept" id="confirm-accept" type="button">Continue</button>
+        </div>
+      </div>
+    </div>
+
     <script src="app.js"></script>
   </body>
 </html>
